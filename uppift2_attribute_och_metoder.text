@@ -1,0 +1,60 @@
+Uppgift 2 - Vilka attribut och metoder bör ingå i dessa klasser?
+
+1. Employee
+
+   Attribut / Egenskaper (Properties):
+
+   - Id (int eller Guid): Unikt identifieringsnummer (bra för framtida uppdatering/borttagning).
+
+   - Name (string): Namn på den anställde. Får inte vara tomt eller bara mellanslag.
+
+   - Salary (decimal): Lön i kronor. Använd decimal (inte double/float) för pengar för att
+
+     undvika avrundningsfel. Måste vara >= 0 (eller > 0 beroende på regel).
+
+   - Role (string, valfritt/framtida): T.ex. "Kock", "Servitör", "Bartender".
+
+   Metoder / Konstruktorer:
+
+   - Employee(string name, decimal salary): Konstruktor som validerar indata direkt så att
+
+     ett ogiltigt Employee-objekt inte kan skapas.
+
+   - UpdateSalary(decimal newSalary): Uppdaterar lönen med samma validering.
+
+   - ToString(): Returnerar en tydlig textrepresentation av den anställde.
+
+2. EmployeeRegistry
+
+   Attribut / Fält:
+
+   - _employees (List<Employee> / IReadOnlyList<Employee>): Intern lista över anställda.
+
+   Egenskaper:
+
+   - Count (int): Antal registrerade anställda.
+
+   Metoder:
+
+   - AddEmployee(string name, decimal salary): Skapar och lägger till en Employee i registret.
+
+   - GetAllEmployees(): Returnerar en skrivskyddad vy (IReadOnlyList<Employee>) så anroparen
+
+     inte råkar modifiera interna listan direkt.
+
+   - GetTotalSalary(): Valfritt/framtidssäkert – summerar lönerna.
+
+3. ConsoleUi / Program
+
+   Metoder:
+
+   - Run(): Huvudloop för menyn (1. Lägg till anställd, 2. Visa register, 3. Avsluta).
+
+   - AddEmployeeFlow(): Läser in namn och lön säkert (med TryParse för decimal) och fångar
+
+     valideringsfel (ArgumentException).
+
+   - PrintRegistry(): Skriver ut alla anställda prydligt i konsolen, eller ett tydligt
+
+     meddelande om registret är tomt.
+ 

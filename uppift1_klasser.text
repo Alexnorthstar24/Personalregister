@@ -1,0 +1,30 @@
+Uppgift 1 - Vilka klasser bör ingå i programmet?
+
+1. Employee (Anställd)
+
+   Representerar en enskild anställd med domänregler (t.ex. giltigt namn och giltig lön).
+
+   Gör det enkelt att lägga till fler fält i framtiden (t.ex. roll/yrke, anställningsdatum, id)
+
+   utan att blanda ihop datamodell med konsol- och lagringslogik.
+
+2. EmployeeRegistry (Personalregister)
+
+   Ansvarar för samlingen av anställda (t.ex. List<Employee>), att lägga till anställda,
+
+   hämta/lista dem och eventuellt räkna/söka/beräkna löner i framtiden.
+
+   Kapslar in hur listan lagras och manipuleras.
+
+3. ConsoleUi / Program (Användargränssnitt i konsolen)
+
+   Hanterar meny, inmatning från användaren, valideringsmeddelanden och utskrift
+
+   i konsolen. Håller domän- och registerklasserna fria från Console.ReadLine / Console.WriteLine.
+
+Valfri framtida klass:
+
+- SalarySummary / PayrollCalculator: Om restaurangen vill ha löneöversikt, genomsnittslön
+
+  eller lönerevision i framtiden.
+ 

@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="uppift1_klasser.text" />
+    <File Path="uppift2_attribute_och_metoder.text" />
+  </Folder>
+  <Project Path="Personalregister/Personalregister.csproj" />
+</Solution>
